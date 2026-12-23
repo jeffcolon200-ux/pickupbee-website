@@ -2,13 +2,13 @@ export default function RefundCancellationPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="container">
+        <div className="wrap">
           <h1>Refund &amp; Cancellation Policy</h1>
           <p>Last updated: December 23, 2026</p>
         </div>
       </section>
 
-      <div className="container legal-body">
+      <div className="wrap legal-body">
         <p>
           This policy explains how cancellations, expired requests, and refunds work for parcel
           deliveries and commercial loader bookings on PickupBee.

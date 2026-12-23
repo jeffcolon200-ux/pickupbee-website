@@ -2,13 +2,13 @@ export default function TermsAndConditionsPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="container">
+        <div className="wrap">
           <h1>Terms and Conditions</h1>
           <p>Last updated: December 23, 2026</p>
         </div>
       </section>
 
-      <div className="container legal-body">
+      <div className="wrap legal-body">
         <p>
           By accessing PickupBee, placing a parcel or loader booking, or registering as a partner,
           you agree to be bound by the following Terms and Conditions.
@@ -36,7 +36,7 @@ export default function TermsAndConditionsPage() {
 
         <h2>4. Availability &amp; Service Area</h2>
         <p>
-          Services are currently offered across Kashmir Valley subject to partner availability,
+          Services are currently offered across Kashmir Valley and Ladakh subject to partner availability,
           weather conditions, traffic restrictions, and road accessibility. PickupBee does not
           guarantee immediate vehicle availability during peak demand or extreme conditions.
         </p>

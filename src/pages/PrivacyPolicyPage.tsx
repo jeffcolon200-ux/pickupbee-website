@@ -2,13 +2,13 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="container">
+        <div className="wrap">
           <h1>Privacy Policy</h1>
           <p>Last updated: December 23, 2026</p>
         </div>
       </section>
 
-      <div className="container legal-body">
+      <div className="wrap legal-body">
         <p>
           PickupBee respects your privacy and is committed to protecting the personal data you share
           with us while using our customer app, partner app, and website.

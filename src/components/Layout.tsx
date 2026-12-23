@@ -1,62 +1,99 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+
+function BrandMark() {
+  return (
+    <span className="wordmark-mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path
+          d="M2.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+          stroke="#111110"
+          strokeWidth="2"
+          strokeLinecap="square"
+        />
+      </svg>
+    </span>
+  );
+}
 
 export default function Layout() {
   const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setMenuOpen(false);
   }, [pathname]);
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <header className="header">
-        <div className="container header-inner">
-          <Link to="/" className="brand">
-            <span className="brand-mark">PB</span>
-            <span>
-              Pickup<span className="brand-accent">Bee</span>.
-            </span>
+    <div className="app-shell">
+      <header className="site-header">
+        <div className="wrap header-row">
+          <Link to="/" className="wordmark">
+            <BrandMark />
+            <span>PickupBee</span>
           </Link>
 
-          <nav className="nav" aria-label="Primary navigation">
+          <nav className="primary-nav" aria-label="Primary">
             <NavLink to="/" end>
               Home
             </NavLink>
-            <NavLink to="/contact">Contact</NavLink>
             <NavLink to="/privacy-policy">Privacy</NavLink>
             <NavLink to="/terms-of-service">Terms</NavLink>
             <NavLink to="/refund-and-cancellation-policy">Refunds</NavLink>
           </nav>
 
-          <Link to="/contact" className="btn btn-primary">
+          <Link to="/contact" className="header-cta">
             Contact Us
           </Link>
+
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              {menuOpen ? (
+                <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" strokeWidth="1.8" />
+              ) : (
+                <path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5" stroke="currentColor" strokeWidth="1.8" />
+              )}
+            </svg>
+          </button>
         </div>
+
+        <nav className={`mobile-drawer ${menuOpen ? 'open' : ''}`} aria-label="Mobile">
+          <Link to="/">Home</Link>
+          <Link to="/contact">Contact Us</Link>
+          <Link to="/terms-of-service">Terms of Service</Link>
+          <Link to="/terms-and-conditions">Terms and Conditions</Link>
+          <Link to="/privacy-policy">Privacy Policy</Link>
+          <Link to="/refund-and-cancellation-policy">Refund &amp; Cancellation</Link>
+        </nav>
       </header>
 
       <main style={{ flex: 1 }}>
         <Outlet />
       </main>
 
-      <footer className="footer">
-        <div className="container">
+      <footer className="site-footer">
+        <div className="wrap">
           <div className="footer-grid">
             <div>
-              <Link to="/" className="brand" style={{ color: '#fff', marginBottom: 10 }}>
-                <span className="brand-mark">PB</span>
-                <span>
-                  Pickup<span style={{ color: 'var(--brand)' }}>Bee</span>.
-                </span>
+              <Link to="/" className="wordmark footer-brand">
+                <BrandMark />
+                <span>PickupBee</span>
               </Link>
-              <p style={{ maxWidth: 340, marginTop: 8, color: '#94a3b8' }}>
-                Fast, transparent point-to-point parcel delivery and verified commercial loader
-                transport across Kashmir Valley.
+              <p className="footer-desc">
+                Point-to-point parcel delivery and verified commercial loaders operating across
+                Kashmir Valley and Ladakh.
               </p>
             </div>
 
             <div>
-              <h4>Company</h4>
+              <h4>Navigate</h4>
               <div className="footer-links">
                 <Link to="/">Home</Link>
                 <Link to="/contact">Contact Us</Link>
@@ -64,7 +101,7 @@ export default function Layout() {
             </div>
 
             <div>
-              <h4>Legal</h4>
+              <h4>Policies</h4>
               <div className="footer-links">
                 <Link to="/terms-of-service">Terms of Service</Link>
                 <Link to="/terms-and-conditions">Terms and Conditions</Link>
@@ -75,8 +112,8 @@ export default function Layout() {
           </div>
 
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} PickupBee. All rights reserved.</span>
-            <span>Srinagar, Jammu &amp; Kashmir, India</span>
+            <span>© {new Date().getFullYear()} PickupBee</span>
+            <span>Srinagar, J&amp;K &amp; Ladakh, India</span>
           </div>
         </div>
       </footer>

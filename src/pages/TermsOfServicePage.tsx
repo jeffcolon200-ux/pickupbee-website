@@ -2,17 +2,17 @@ export default function TermsOfServicePage() {
   return (
     <>
       <section className="page-hero">
-        <div className="container">
+        <div className="wrap">
           <h1>Terms of Service</h1>
           <p>Last updated: December 23, 2026</p>
         </div>
       </section>
 
-      <div className="container legal-body">
+      <div className="wrap legal-body">
         <p>
           Welcome to PickupBee. These Terms of Service govern your access to and use of the PickupBee
           mobile applications (Customer App and Service/Partner App), website, and related logistics
-          facilitation services operating in Jammu &amp; Kashmir, India.
+          facilitation services operating in Jammu &amp; Kashmir and Ladakh, India.
         </p>
 
         <h2>1. Platform Role</h2>
